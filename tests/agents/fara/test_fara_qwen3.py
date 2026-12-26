@@ -173,9 +173,12 @@ def _terminate_response() -> str:
 
 
 class TestGenerateModelCallHistoryMutation:
-    @pytest.fixture
-    def agent(self) -> FaraQwen3Agent:
-        a = FaraQwen3Agent(client_config={"api_key": "test", "base_url": "http://x"})
+    @pytest.fixture(params=[3, 0, -1])
+    def agent(self, request: pytest.FixtureRequest) -> FaraQwen3Agent:
+        a = FaraQwen3Agent(
+            client_config={"api_key": "test", "base_url": "http://x"},
+            max_n_images=request.param,
+        )
         a._state = FaraQwen3AgentState(
             chat_history=[LLMMessage(role="user", content="previous turn")],
             mlm_width=100,

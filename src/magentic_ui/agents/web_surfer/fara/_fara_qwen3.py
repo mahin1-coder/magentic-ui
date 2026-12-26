@@ -569,7 +569,8 @@ class FaraQwen3Agent:
     ) -> List[LLMMessage]:
         """Remove old screenshots from the chat history."""
         if self.config.max_n_images <= 0:
-            return history
+            # The caller can append a pending turn before the model responds.
+            return history.copy()
 
         max_n_images = (
             self.config.max_n_images
